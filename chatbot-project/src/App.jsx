@@ -1,0 +1,42 @@
+import { useState } from 'react';
+import ChatInput from './components/ChatInput';
+import ChatMessages from './components/ChatMessages';
+import './App.css';
+
+
+function App() {
+  const [ chatMessages, setChatMessages ] = useState([{
+    message: "hello Chatbot",
+    sender: "user",
+    id: "id1"
+  }, {
+    message: "Hello! How can I help you?",
+    sender: "robot",
+    id: "id2"
+  }, {
+    message: "give me date today",
+    sender: "user",
+    id: "id3"
+  }, {
+    message: "Today is July 25",
+    sender: "robot",
+    id: "id4"
+  }]);
+  // const [ chatMessages, setChatMessages ] = array;
+
+  return (
+      <div className="app-container">
+
+        <ChatMessages 
+          chatMessages={chatMessages}
+        />
+        <ChatInput 
+          chatMessages={chatMessages}
+          setChatMessages={setChatMessages}
+        />
+      </div>
+  );
+}
+
+
+export default App
