@@ -1,11 +1,8 @@
 import axios from 'axios';
 import { useState, useEffect } from 'react';
 import Header from '../../components/Header'
-import OrderHeader from './OrderHeader';
-import OrderDetails from './OrderDetails';
+import OrdersGrid from './OrdersGrid';
 import './OrdersPage.css';
-
-
 
 function OrdersPage({ cart }) {
     const [orders, setOrders] = useState([])
@@ -25,29 +22,12 @@ function OrdersPage({ cart }) {
             <title>Orders</title>
             <link rel="icon" type="image/svg+xml" href="orders-favicon.png" />
 
-
             <Header cart={cart} />
-
 
             <div className="orders-page">
                 <div className="page-title">Your Orders</div>
 
-                <div className="orders-grid">
-                    {orders.map(order => {
-                        return (
-                            <>
-                                <div className="order-container">
-                                    <OrderHeader order={order} />
-
-                                    <OrderDetails order={order} />
-                                </div>
-                            </>
-                        );
-                    })}
-
-
-
-                </div>
+                <OrdersGrid orders={orders} />
             </div>
         </>
     );

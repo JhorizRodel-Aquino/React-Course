@@ -1,9 +1,8 @@
-import DeliveryOptions from "./DeliveryOptions";
 import { formatMoney } from "../../utils/money";
 
-function CartItemDetails({ cartItem, deliveryOptions }) {
+function CartItemDetails({ cartItem }) {
     return (
-        <div className="cart-item-details-grid">
+        <>
             <img className="product-image"
                 src={cartItem.product.image} />
 
@@ -26,9 +25,8 @@ function CartItemDetails({ cartItem, deliveryOptions }) {
                     </span>
                 </div>
             </div>
+        </>
 
-            <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem} />
-        </div>
     );
 }
 

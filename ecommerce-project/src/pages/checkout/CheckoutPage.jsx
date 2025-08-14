@@ -13,10 +13,10 @@ function CheckoutPage({ cart }) {
     useEffect(() => {
         const fetchCheckoutData = async () => {
             let response = await axios('/api/delivery-options?expand=estimatedDeliveryTime');
-            setDeliveryOptions(response.data)
+            setDeliveryOptions(response.data);
 
-            response = axios.get('/api/payment-summary')
-            setPaymentSummary(response.data)
+            response = await axios.get('/api/payment-summary')
+            setPaymentSummary(response.data);
         }
 
         fetchCheckoutData();
@@ -27,7 +27,7 @@ function CheckoutPage({ cart }) {
             <title>Checkout</title>
             <link rel="icon" type="image/svg+xml" href="cart-favicon.png" />
 
-            <CheckoutHeader />
+            <CheckoutHeader cart={cart} />
 
             <div className="checkout-page">
                 <div className="page-title">Review your order</div>

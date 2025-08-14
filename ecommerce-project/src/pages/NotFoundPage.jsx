@@ -1,10 +1,10 @@
 import Header from '../components/Header';
 import './NotFoundPage.css';
 
-function NotFoundPage() {
+function NotFoundPage({ cart }) {
     return (
         <>
-            <Header />
+            <Header cart={cart} />
             <h1>404 NOT FOUND</h1>
         </>
     );
