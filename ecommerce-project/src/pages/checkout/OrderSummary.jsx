@@ -2,7 +2,7 @@ import dayjs from "dayjs";
 import CartItemDetails from "./CartItemDetails";
 import DeliveryOptions from "./DeliveryOptions";
 
-function OrderSummary({ cart, deliveryOptions }) {
+function OrderSummary({ cart, deliveryOptions, loadCart }) {
     return (
         <div className="order-summary">
             {deliveryOptions.length > 0 && cart.map(cartItem => {
@@ -13,12 +13,12 @@ function OrderSummary({ cart, deliveryOptions }) {
                 return (
                     <div key={cartItem.id} className="cart-item-container">
                         <div className="delivery-date">
-                            Delivery date: {dayjs(selectedDeliveryOptions.estimatedDeliveryTimeMs).format('dddd mmmm D')}
+                            Delivery date: {dayjs(selectedDeliveryOptions.estimatedDeliveryTimeMs).format('dddd, MMM D')}
                         </div>
 
                         <div className="cart-item-details-grid">   
                             <CartItemDetails cartItem={cartItem} />         
-                            <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem} />
+                            <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem} loadCart={loadCart} />
                         </div>
                     </div>
                 );
